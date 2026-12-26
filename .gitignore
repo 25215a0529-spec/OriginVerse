@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keeps your MongoDB password safe!)
+.env
+backend/.env
+frontend/.env
+
+# Build outputs
+dist/
+build/
+
+# Logs & OS files
+*.log
+.DS_Store
