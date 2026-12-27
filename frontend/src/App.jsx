@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import KnowledgeGraph from './KnowledgeGraph';
 
 const SUGGESTIONS = ['Internet', 'Democracy', 'Robot', 'Printing press'];
 
@@ -8,6 +9,7 @@ function App() {
   const [recent, setRecent] = useState([]);
   const [filter, setFilter] = useState('');
   const [trail, setTrail] = useState([]);
+  const [showGraph, setShowGraph] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -188,6 +190,35 @@ function App() {
               Clear
             </button>
           </div>
+        )}
+
+        {/* Knowledge Graph Toggle */}
+        {recent.length > 0 && (
+          <div className="flex justify-center mb-6">
+            <button
+              type="button"
+              onClick={() => setShowGraph((prev) => !prev)}
+              className={`px-4 py-1.5 text-xs font-semibold rounded-full border transition cursor-pointer ${
+                showGraph
+                  ? 'bg-indigo-600/20 border-indigo-500/50 text-indigo-300'
+                  : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-indigo-500 hover:text-white'
+              }`}
+            >
+              {showGraph ? 'Hide Knowledge Graph' : `View Knowledge Graph (${recent.length} topics)`}
+            </button>
+          </div>
+        )}
+
+        {/* Interactive Knowledge Graph */}
+        {showGraph && (
+          <KnowledgeGraph
+            discoveries={recent}
+            activeTitle={result?.title}
+            onSelectTopic={(topic) => {
+              setQuery(topic);
+              runSearch(topic);
+            }}
+          />
         )}
 
         {/* Error State */}
