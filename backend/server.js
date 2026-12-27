@@ -159,7 +159,18 @@ app.get('/api/discoveries', async (req, res) => {
     res.status(500).json({ error: 'Could not load recent discoveries.' });
   }
 });
-
+app.delete('/api/discoveries/:id', async (req, res) => {
+  try {
+    const deleted = await Discovery.findByIdAndDelete(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ error: 'Discovery not found.' });
+    }
+    res.json({ message: 'Deleted successfully', id: req.params.id });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Could not delete discovery.' });
+  }
+});
 mongoose
   .connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 5000 })
   .then(() => {
